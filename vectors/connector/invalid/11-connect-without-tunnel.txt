@@ -1,0 +1,4 @@
+> {"type":"describe"}
+< {"type":"describe","service":"text/word-count-v1","details":{}}
+> {"type":"run","id":"j1","input":{"text":"hi"},"meter":null,"limits":{"maxOutputBytes":4096}}
+< {"type":"connect","id":"j1","address":"example.com:443"}

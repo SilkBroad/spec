@@ -1,0 +1,8 @@
+> {"type":"describe"}
+< {"type":"describe","service":"text/word-count-v1","details":{"maxText":2048},"meters":["unit:word"]}
+> {"type":"validate","id":"j1","input":{"text":"hello big world"}}
+< {"type":"valid","id":"j1"}
+> {"type":"run","id":"j1","input":{"text":"hello big world"},"meter":{"per":"unit:word"},"limits":{"maxOutputBytes":4096}}
+< {"type":"meter","id":"j1","quantity":3}
+< {"type":"piece","id":"j1","text":"{\"words\":3}"}
+< {"type":"done","id":"j1"}

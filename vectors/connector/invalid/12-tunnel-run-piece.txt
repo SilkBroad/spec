@@ -1,0 +1,5 @@
+> {"type":"describe"}
+< {"type":"describe","service":"net/tunnel-v1","details":{},"delivery":"tunnel"}
+> {"type":"run","id":"t1","input":{"destination":"example.com:443"},"meter":null,"limits":{"maxOutputBytes":4096}}
+< {"type":"piece","id":"t1","text":"hello"}
+< {"type":"done","id":"t1"}

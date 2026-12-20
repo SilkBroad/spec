@@ -1,0 +1,8 @@
+> {"type":"describe"}
+< {"type":"describe","service":"net/stream-v1","details":{},"meters":["unit:kib"]}
+> {"type":"run","id":"s","input":{},"meter":{"per":"unit:kib"},"limits":{"maxOutputBytes":65536}}
+< {"type":"meter","id":"s","quantity":1}
+< {"type":"piece","id":"s","text":"aaaa"}
+> {"type":"cancel","id":"s"}
+< {"type":"meter","id":"s","quantity":1}
+< {"type":"piece","id":"s","text":"bbbb"}

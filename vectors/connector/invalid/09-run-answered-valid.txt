@@ -1,0 +1,4 @@
+> {"type":"describe"}
+< {"type":"describe","service":"text/word-count-v1","details":{"maxText":2048},"meters":["unit:word"]}
+> {"type":"run","id":"j","input":{"text":"hi"},"meter":null,"limits":{"maxOutputBytes":4096}}
+< {"type":"valid","id":"j"}

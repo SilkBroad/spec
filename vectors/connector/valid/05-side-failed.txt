@@ -1,0 +1,4 @@
+> {"type":"describe"}
+< {"type":"describe","service":"access/kubeconfig-v1","details":{"cluster":"lab"},"delivery":"side"}
+> {"type":"run","id":"g","input":{"grantKey":"x"},"meter":null,"limits":{"maxOutputBytes":4096}}
+< {"type":"error","id":"g","code":"failed","message":"upstream down"}

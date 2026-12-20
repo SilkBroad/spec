@@ -1,0 +1,10 @@
+> {"type":"describe"}
+< {"type":"describe","service":"text/word-count-v1","details":{"maxText":2048},"meters":["unit:word"]}
+> {"type":"run","id":"a","input":{"text":"one two"},"meter":null,"limits":{"maxOutputBytes":4096}}
+> {"type":"run","id":"b","input":{"text":"three"},"meter":{"per":"unit:word"},"limits":{"maxOutputBytes":4096}}
+< {"type":"meter","id":"b","quantity":1}
+< {"type":"event","id":"a","event":{"event":"counted","words":2}}
+< {"type":"piece","id":"a","text":"{\"words\":2}"}
+< {"type":"piece","id":"b","text":"{\"words\":1}"}
+< {"type":"done","id":"b"}
+< {"type":"done","id":"a"}

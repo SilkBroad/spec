@@ -1,0 +1,11 @@
+> {"type":"describe"}
+< {"type":"describe","service":"net/tunnel-v1","details":{"allow":["example.com:443"]},"delivery":"tunnel"}
+> {"type":"validate","id":"v1","input":{"destination":"example.com:443"}}
+< {"type":"valid","id":"v1"}
+> {"type":"run","id":"t1","input":{"destination":"example.com:443"},"meter":null,"limits":{"maxOutputBytes":4096}}
+< {"type":"connect","id":"t1","address":"example.com:443"}
+> {"type":"validate","id":"v2","input":{"destination":"mail.example.com:25"}}
+< {"type":"error","id":"v2","code":"bad_input","message":"destination not allowed"}
+> {"type":"run","id":"t2","input":{"destination":"[2001:db8::1]:8080"},"meter":null,"limits":{"maxOutputBytes":4096}}
+< {"type":"event","id":"t2","event":{"route":"pool"}}
+< {"type":"connect","id":"t2","address":"127.0.0.1:41000"}
