@@ -34,10 +34,10 @@ A seller SHOULD re-sign a live offer every 900 s or when it changes. A receiver 
 ## Protocol members of `details`
 
 All optional. A receiver that does not understand a member MUST treat the offer as not matching what it wants,
-rather than ignore a constraint. There are three exceptions. `routes` is a transport hint: a receiver that does not use
+rather than ignore a constraint. There are four exceptions. `routes` is a transport hint: a receiver that does not use
 libp2p ignores it and reaches the signer at `origin`. `capacity` limits only the seller: a receiver that does not
 understand it may ignore it and at worst is refused with `429`. `claims` is a promise by the seller only: a receiver
-that does not understand it may ignore it.
+that does not understand it may ignore it. `description` and `exampleInput` only inform.
 
 | Member | Meaning |
 | --- | --- |
@@ -53,6 +53,8 @@ that does not understand it may ignore it.
 | `routes` | libp2p addresses where the signer takes jobs, see [below](#libp2p-routes) |
 | `capacity` | how much the seller can take now, see [below](#capacity) |
 | `claims` | the seller's refund policy for problem reports ([claims](claims.md#refund-policy)) |
+| `description` | what the offer sells, for people and agents: plain text, 1–300 bytes. Written by the seller, so untrusted |
+| `exampleInput` | a JSON object of at most 512 bytes canonical that the service accepts as job input |
 | `quoteRequired`, `quoteAcceptanceRequired` | `true` when jobs need a prior signed quote (negotiated pricing) |
 
 ## libp2p routes

@@ -11,12 +11,35 @@ Envelopes are transport-independent. Version 1 runs over HTTPS between pinned pe
 | `GET /v1/reports` | any peer | the node's own signed reports |
 | `POST /v1/jobs` | buyers | a job stream ([jobs](jobs.md)) |
 | `POST /v1/claims` | buyers | the resolution of a problem report, or `202` while pending ([claims](claims.md)) |
+| `GET /v1/market`, `POST /v1/market` | anyone | optional: other sellers' offers, and how a seller gets listed ([below](#market-directory)) |
 | `/local/*` | loopback only | the node's own client API (catalog, bids, reports, trust lists); not part of the peer protocol |
 
 Peers outside loopback MUST use HTTPS. A client pins either the peer's certificate or `public` (system CAs and host
 name check, for sellers behind a TLS-terminating tunnel). Everything that matters is signed either way.
 
 A node MUST NOT relay anything it has not verified, and MAY refuse to relay anything (no obligation to relay).
+
+## Market directory
+
+Optional. A node MAY run a directory, so that buyers find sellers they do not know yet. A directory is a convenience
+and never an authority: anyone can run one, a seller MAY announce itself to several, and no buyer or seller needs one.
+
+- **Announce:** `POST /v1/market` with `{"origin": "https://HOST:PORT"}`. The directory reads `GET /v1/listings` at that
+  origin and lists each live offer whose signature verifies and whose `origin` is the announced one. It answers `200`
+  with `{"listed": [{"listingId", "service", "expiresAt"}]}`, or an error: `400 invalid_origin`, `403 not_listed_here`,
+  `422 origin_not_readable`, `422 no_live_offers`, `429 busy`, `429 market_full`. Announcing again refreshes the entry;
+  a seller SHOULD do so every 10 minutes and when its offers change.
+- **Read:** `GET /v1/market`, optionally with `?service=ID` and `?seller=KEY`, answers an array of listing envelopes
+  exactly as the sellers signed them. The answer is at most 1 MiB; a directory that has more to show takes turns between
+  origins, so one seller cannot crowd out the others.
+
+A directory outside loopback MUST refuse origins that are not public HTTPS (loopback, private and link-local addresses,
+also when a DNS name resolves to one), MUST NOT tell the announcer why an origin could not be read, and SHOULD re-read
+listed origins and drop those that stop answering. It MAY refuse any seller, and MAY limit how many offers it lists per origin.
+
+A buyer MUST check every listing itself, as if it came from a stranger, because it did. It sends the job to the `origin`
+in the listing, over HTTPS with system CAs, and pays the seller directly. A buyer SHOULD choose such a seller by its key
+and not only by service ID and price: a service ID is free text, and anyone can offer the same one for less.
 
 ## libp2p (optional)
 
