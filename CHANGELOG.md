@@ -2,6 +2,10 @@
 
 ## Unreleased (MINOR, to be tagged v1.1.0)
 
+- Market directory (spec/transport.md): optional `POST /v1/market` (a seller announces its origin; the directory reads
+  that origin's own signed listings) and `GET /v1/market` (the listed offers as signed). Offer `details.description` and
+  `details.exampleInput` tell buyers what an offer sells; receivers may ignore them. No envelope change.
+
 - Problem reports and refunds (spec/claims.md): new envelope kinds `claim` (the buyer's signed problem report on one
   job, embedding the job and receipt, asking a refund in atoms or none) and `resolution` (the seller's signed
   answer: `refunded` with a tx hash, `credited` to prepaid balance, or `none`); `POST /v1/claims` and libp2p
